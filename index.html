@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20252d">
+  <meta name="description" content="An offline chessboard app">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="chess.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chess.css">
+  <title>Chess Board</title>
+</head>
+<body>
+  <main class="container">
+    <section class="sideMenu">
+      <h1>Chess Board</h1>
+      <p>Move pieces using the controls below.</p>
+      <h3>Chess Controls</h3>
+      <div class="controls">
+        <button id="resetBoard" type="button">Reset board</button>
+        <button id="clearBoard" type="button">Clear board</button>
+        <label>Move from <input value="H7" id="oldposition" maxlength="2"></label>
+        <label>Move to <input value="H5" id="newposition" maxlength="2"></label>
+        <button id="changePosition" type="button">Move piece</button>
+        <label>Look up square <input value="D1" id="lookup" maxlength="2"></label>
+        <button id="lookupPosition" type="button">Look up</button>
+      </div>
+      <p class="note">This is a basic chessboard demo. It lets you move pieces, but it does not check official chess rules.</p>
+    </section>
+    <section class="contentPane" aria-label="Chessboard">
+      <table id="chess_board" aria-label="Chess board" cellpadding="0" cellspacing="0">
+        <tr>
+          <td id="A8"></td>
+          <td id="B8"></td>
+          <td id="C8"></td>
+          <td id="D8"></td>
+          <td id="E8"></td>
+          <td id="F8"></td>
+          <td id="G8"></td>
+          <td id="H8"></td>
+        </tr>
+        <tr>
+          <td id="A7"></td>
+          <td id="B7"></td>
+          <td id="C7"></td>
+          <td id="D7"></td>
+          <td id="E7"></td>
+          <td id="F7"></td>
+          <td id="G7"></td>
+          <td id="H7"></td>
+        </tr>
+        <tr>
+          <td id="A6"></td>
+          <td id="B6"></td>
+          <td id="C6"></td>
+          <td id="D6"></td>
+          <td id="E6"></td>
+          <td id="F6"></td>
+          <td id="G6"></td>
+          <td id="H6"></td>
+        </tr>
+        <tr>
+          <td id="A5"></td>
+          <td id="B5"></td>
+          <td id="C5"></td>
+          <td id="D5"></td>
+          <td id="E5"></td>
+          <td id="F5"></td>
+          <td id="G5"></td>
+          <td id="H5"></td>
+        </tr>
+        <tr>
+          <td id="A4"></td>
+          <td id="B4"></td>
+          <td id="C4"></td>
+          <td id="D4"></td>
+          <td id="E4"></td>
+          <td id="F4"></td>
+          <td id="G4"></td>
+          <td id="H4"></td>
+        </tr>
+        <tr>
+          <td id="A3"></td>
+          <td id="B3"></td>
+          <td id="C3"></td>
+          <td id="D3"></td>
+          <td id="E3"></td>
+          <td id="F3"></td>
+          <td id="G3"></td>
+          <td id="H3"></td>
+        </tr>
+        <tr>
+          <td id="A2"></td>
+          <td id="B2"></td>
+          <td id="C2"></td>
+          <td id="D2"></td>
+          <td id="E2"></td>
+          <td id="F2"></td>
+          <td id="G2"></td>
+          <td id="H2"></td>
+        </tr>
+        <tr>
+          <td id="A1"></td>
+          <td id="B1"></td>
+          <td id="C1"></td>
+          <td id="D1"></td>
+          <td id="E1"></td>
+          <td id="F1"></td>
+          <td id="G1"></td>
+          <td id="H1"></td>
+        </tr>
+      </table>
+    </section>
+  </main>
+  <script src="chess.js"></script>
+  <script src="game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+    }
+  </script>
+</body>
+</html>
